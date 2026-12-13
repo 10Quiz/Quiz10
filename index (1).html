@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RC782 | بەندێ ئێکێ - کیمیا پۆلا دەهێ زانستی</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.65;
+      padding: 1rem 0.7rem 2.5rem;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #052e16, #14532d 50%, #166534);
+      color: #fff;
+      padding: 1.4rem 1rem;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 24px rgba(20, 83, 45, 0.25);
+    }
+    .brand-sparkle {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      background: linear-gradient(120deg, #fde047, #facc15, #fef08a, #eab308);
+      color: #052e16;
+      font-weight: 900;
+      letter-spacing: 2px;
+      font-size: 1.1rem;
+      padding: 0.3rem 1.25rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+      direction: ltr;
+      animation: glowPulse 2.4s ease-in-out infinite alternate;
+    }
+    .brand-sparkle::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -75%;
+      width: 50%;
+      height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent);
+      transform: rotate(22deg);
+      animation: shineSweep 3s ease-in-out infinite;
+    }
+    @keyframes shineSweep {
+      0%, 60% { left: -75%; }
+      100% { left: 135%; }
+    }
+    @keyframes glowPulse {
+      from { box-shadow: 0 0 10px rgba(250, 204, 21, 0.45); }
+      to { box-shadow: 0 0 24px rgba(254, 240, 138, 0.9); }
+    }
+    header h1 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+    header p { font-size: 0.9rem; color: #dcfce7; }
+    .score-bar {
+      background: #fff;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .reset-btn {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .section-heading {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 1.25rem 0 0.7rem;
+      color: #14532d;
+    }
+    .question-card {
+      background: #fff;
+      padding: 1.15rem;
+      border-radius: 12px;
+      margin-bottom: 0.9rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .question-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 0.8rem;
+      color: #0f172a;
+    }
+    .options { display: grid; gap: 0.55rem; }
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 800; }
+    .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; font-weight: 800; }
+    .text-input {
+      width: 100%;
+      min-height: 74px;
+      padding: 0.7rem 0.85rem;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+    .check-btn {
+      background: #166534;
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .model-answer {
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      background: #f0fdf4;
+      border-right: 4px solid #16a34a;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: #14532d;
+      display: none;
+    }
+    .model-answer.show { display: block; }
+    .feedback { margin-top: 0.65rem; font-size: 0.93rem; font-weight: 700; }
+    .feedback.ok { color: #15803d; }
+    .feedback.bad { color: #b91c1c; }
+    .table-wrap {
+      background: #fff;
+      border-radius: 12px;
+      padding: 0.65rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      font-weight: 600;
+      word-wrap: break-word;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem 0.35rem;
+      text-align: right;
+      vertical-align: top;
+    }
+    th:first-child, td:first-child { width: 26px; text-align: center; }
+    th { background: #dcfce7; color: #14532d; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-sparkle">✦ RC782 ✦</div>
+      <h1>بەندێ ئێکێ - کیمیا پۆلا دەهێ زانستی یا نوی</h1>
+      <p>پێداچوونا بەندێ ئێکێ و شیکار — هەلبژێرە یان بەرسڤێ بنڤێسە</p>
+    </header>
+
+    <div class="score-bar">
+      <span id="scoreText">بەرسڤێن راست: 0 ژ 35</span>
+      <button type="button" class="reset-btn" id="resetBtn">دوبارە دەستپێبکە</button>
+    </div>
+
+    <div id="quiz"></div>
+
+    <h2 class="section-heading">15- جوداهی دناڤبەرا دۆخێن ماددەی دا</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ژ</th>
+            <th>دۆخێ رەقی</th>
+            <th>دۆخێ شلی</th>
+            <th>دۆخێ گازی</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>شێوە و قەبارێ دیارکری یێ هەی ناهێتە گڤاشتن</td>
+            <td>قەبارەکێ دیارکری هەیە، بەلێ شێوێ دیارکری نینە، شێوێ ئامانی وەردگریت و ناهێتە گڤاشتن</td>
+            <td>شێوە و قەبارێ دیارکری نینە و ئامانی داگیر دکەت و دهێتە گڤاشتن</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>تەنۆکێن وێ گەلەک نێزیکی ئێکن و د موکمن.</td>
+            <td>تەنۆکێن وێ نێزیکی ئێکن و زۆرتر د لڤن ژ دۆخێ رەقی.</td>
+            <td>تەنۆکێن وان ژێک دویرن و گەلەک دلڤن.</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>هێزا راکێشانا دناڤبەرا وان دا یا توندە.</td>
+            <td>رێکێ ددەت بسەر ئێک دا بحلیێن و ب ساناهی ب رژێن.</td>
+            <td>هێزا راکێشانا دناڤبەرا واندا زۆرا کێمە.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { section: "بەرسڤا راست هەلبژێرە (1 تا 9)", q: "1- ئەو ماددێ شێوە و قەبارێ دیارکری هەی:", options: ["A - شل", "B - رەق", "C - گاز", "D - هەمی"], answer: 1 },
+      { q: "2- کیژ ئەڤێن ل خوارێ ژ ئێک جورێ گەردیلان پێکدهێت؟", options: ["A - توخم", "B - ئاوێتە", "C - تێکەلێ وەکهەڤ", "D - تێکەلێ نەوەکهەڤ"], answer: 0 },
+      { q: "3- کیمیاگەر ڤان ساخلەتا بکاردهینن بۆ نیاسین و ژێک جوداکرنا ماددەان:", options: ["A - ساخلەتێن کیمیایی", "B - ساخلەتێن فیزیایی", "C - گوهۆرینێن فیزیایی", "D - (A , B) پێکڤە"], answer: 3 },
+      { q: "4- ب سوتنا کاربۆنی ل هەوای دا چ پێکدهێت؟", options: ["A - دوانۆکسیدێ کاربۆنی و گەرمی", "B - ئۆکسجین و گەرمی", "C - هایدرۆجین و گەرمی", "D - ب تنێ گەرمی"], answer: 0 },
+      { q: "5- هەوا تێکەلە و ئاوێتە نینە چونکی", options: ["A - دشێن گەرم بکەن بۆ پلەکا گەرمی یا بلندتر", "B - دشێن ب بەستینن بۆ قەبارەکێ بچویکتر", "C - بێ رەنگە", "D - پێکهاتەکا جودا هەیە."], answer: 3 },
+      { q: "6- دشێین پێناسا ماددەی بکەین، کو هەر تشتەکێ .....", options: ["A - کێش هەی", "B - بارستە وقەبارە هەیە", "C - وەکهەڤە", "D - تایبەتمەندیێن کیمیایی وفیزیایی هەی"], answer: 1 },
+      { q: "7- کیژ ئەڤێن ل خوارێ تێکەلەکێ وەکهەڤە؟", options: ["A - پیتزا", "B - ئاڤا خوێ ( خوێ و ئاڤ)", "C - خوین", "D - تێلا مس"], answer: 1 },
+      { q: "8- جوداهی یا ئاوێتەی ژ تێکەلەی ئەوە:", options: ["A - ب تنێ ژ ئێک توخمی پێک دهێت", "B - پێکهاتا کیمیایی یا وێ دهێتە گوهۆرین ژ نموونەکێ بۆ نموونەکا دیتر.", "C - پێکهاتەکا دیارکری هەیە لدویف بارستا ئەوان توخمێن ل ئاوێتەی دا هەین", "D - دشێین وەکی وەکهەڤ و نەوەکهەڤ پۆلین بکەن"], answer: 2 },
+      { q: "9- کیژ ئەڤێن ل خوارێ ب دوخێ فیزیایی ماددەی ناهێتە دانان؟", options: ["A - رەق", "B - گاز", "C - توخم", "D - شل"], answer: 2 },
+      { section: "بەرسڤێ بنڤێسە: پێناسە و پێکهاتا تێکەلی", type: "text", q: "10- تێکەل ژ چ پێک دهێت و ساخلەتێن وێ د چەوانە؟", answerText: "پێک دهێت ژ ماددەکێ زێدەتر تێدابە و پێکهاتن و ساخلەتێن وێ ژ نموونەکێ بۆ نموونەکا دی جودانە.", keywords: ["ماددە", "زێدەتر", "پێکهاتن", "ساخلەت", "جودانە"] },
+      { type: "text", q: "11- تێکەل دبنە دوو جۆر، ئەو جۆرە چی نە؟", answerText: "وەکهەڤ و نەوەکهەڤ.", keywords: ["وەکهەڤ", "نەوەکهەڤ"] },
+      { section: "C) بەستن و شل بوون — بەرسڤێ بنڤێسە:", type: "text", q: "12- بەستن چییە؟", answerText: "ئەو گوهارتنە ژ دۆخێ شلی بۆ دۆخێ رەقی.", keywords: ["گوهارتن", "شلی", "رەقی"] },
+      { type: "text", q: "13- شلبوون چییە؟", answerText: "ئەو گوهارتنە ژ دۆخێ رەقی بۆ دۆخێ شلی.", keywords: ["گوهارتن", "رەقی", "شلی"] },
+      { section: "14- پۆلین بکە بۆ گوهۆرینا فیزیایی یان کیمیایی:", q: "14 (a) سوتنا پارچەکا داری", options: ["گوهۆرینا فیزیایی", "گوهۆرینا کیمیایی"], answer: 1 },
+      { q: "14 (b) مەهێنکرنا شیری گوهۆرینا وێ بۆ ماستی", options: ["گوهۆرینا فیزیایی", "گوهۆرینا کیمیایی"], answer: 1 },
+      { q: "14 (c) ژەنگگرتنا ئاسنی", options: ["گوهۆرینا فیزیایی", "گوهۆرینا کیمیایی"], answer: 1 },
+      { q: "14 (d) هەلمبوونا ئاڤا دەریایێ", options: ["گوهۆرینا فیزیایی", "گوهۆرینا کیمیایی"], answer: 0 },
+      { q: "14 (e) تێکەلکرنا زیڤی دگەل گۆگردی", options: ["گوهۆرینا فیزیایی", "گوهۆرینا کیمیایی"], answer: 1 },
+      { q: "14 (f) هەرسکرنا خوارنێ د ئاشکی دا (گەدە)", options: ["گوهۆرینا فیزیایی", "گوهۆرینا کیمیایی"], answer: 1 },
+      { q: "14 (g) شلبوونا شەمالکێ", options: ["گوهۆرینا فیزیایی", "گوهۆرینا کیمیایی"], answer: 0 },
+      { q: "14 (h) بەفرا هشک ئێکسەر ژ دۆخێ رەقی دچیتە دۆخێ گازی دا.", options: ["گوهۆرینا فیزیایی", "گوهۆرینا کیمیایی"], answer: 0 },
+      { section: "15- پێداچوون ل سەر دۆخێن ماددەی:", q: "15 (1) کیژ دۆخ شێوە و قەبارێ دیارکری یێ هەی و ناهێتە گڤاشتن؟", options: ["دۆخێ رەقی", "دۆخێ شلی", "دۆخێ گازی"], answer: 0 },
+      { q: "15 (2) کیژ دۆخ تەنۆکێن وان ژێک دویرن و گەلەک دلڤن؟", options: ["دۆخێ رەقی", "دۆخێ شلی", "دۆخێ گازی"], answer: 2 },
+      { q: "15 (3) د کیژ دۆخی دا تەنۆک بسەر ئێک دا دحلیێن و ب ساناهی د رژێن؟", options: ["دۆخێ رەقی", "دۆخێ شلی", "دۆخێ گازی"], answer: 1 },
+      { section: "مێژوویا گەشەسەندنا گەردیلەیێ — بەرسڤێ بنڤێسە:", type: "text", q: "16- جۆن دالتۆن سالا 1803 چ گۆت دەربارەی گەردیلەیێ؟", answerText: "گەردیلە بچویکترین بەشێ ماددەیە.", keywords: ["بچویکترین", "بەش", "ماددە"] },
+      { type: "text", q: "17- تۆمسۆن سالا 1904 چ بۆ دەرکەفت دەربارەی تیشکێن کاثۆدی؟", answerText: "ژ تەنۆکێن بارگە سالب پێکدهێن کو پشتی هنگی هاتنە ناڤکرن ب ئەلەکترۆن.", keywords: ["تیشک", "کاثۆد", "سالب", "ئەلەکترۆن"] },
+      { type: "text", q: "18- رەزەرفۆرد سالا 1911 چ گۆت دەربارەی ناڤکا گەردیلەیێ؟", answerText: "گەردیلەیێ ناڤکەکا بارگە موجەب هەیە، پتریا قەبارێ گەردیلەیێ ڤالاھی یە.", keywords: ["ناڤک", "موجەب", "ڤالاھی"] },
+      { type: "text", q: "19- نیلز بۆر سالا 1913 چ گۆت دەربارەی لڤینا ئەلەکترۆنان؟", answerText: "ئەلەکترۆن ل چەند خولگەهێن دیارکری ل دۆر ناڤکی دزڤرن و ئاستێ وزەیا دیارکری هەیە.", keywords: ["خولگەه", "ناڤک", "دزڤرن", "وزە"] },
+      { type: "text", q: "20- بیردۆزا نوی یا گەردیلەیێ (1926) باسی چ دکەت؟", answerText: "باسی رەوشا ئەلەکترۆن و جهێ وێ دکەت ل ڤالاھیێ ل دۆر ناڤکی.", keywords: ["ئەلەکترۆن", "جه", "ڤالاھی", "ناڤک"] },
+      { section: "پرسیارێن زێدە یێن گرنگ ژ بەندێ ئێکێ:", q: "21- ئاوێتە ل گۆر چ پێک دهێت ب شێوەیەکێ جێگیر؟", options: ["A - ل دویف بارستا ئەوان توخمێن ل ئاوێتەی دا هەین", "B - ل دویف قەبارێ ئامانی", "C - ل دویف پلەیا گەرمیێ", "D - ب شێوەیەکێ هەڕەمەکی"], answer: 0 },
+      { q: "22- کیژ ژ ڤانان تێکەلەکێ نەوەکهەڤە؟", options: ["A - هەوا", "B - ئاڤا خوێ", "C - پیتزا", "D - شەکر و ئاڤا حەلیای"], answer: 2 },
+      { q: "23- کیژ دۆخێ ماددەی دهێتە گڤاشتن؟", options: ["A - دۆخێ رەقی", "B - دۆخێ شلی", "C - دۆخێ گازی", "D - رەق و شل پێکڤە"], answer: 2 },
+      { q: "24- هەلمبوونا ئاڤێ چ جورە گوهۆرینەکە؟", options: ["A - گوهۆرینا کیمیایی", "B - گوهۆرینا فیزیایی", "C - کارلێکا سۆتنێ", "D - پێکهاتنا ئاوێتەیەکی نوی"], answer: 1 },
+      { type: "text", q: "25- جوداهیا سەرەکی د ناڤبەرا ئاوێتەی و تێکەلی دا چییە؟", answerText: "ئاوێتە پێکهاتەکا دیارکری هەیە لدویف بارستا توخمان، بەلێ تێکەل بێی رێژەکا کیمیایی یا جێگیر پێکدهێت.", keywords: ["بارست", "پێکهات", "دیارکری", "تێکەل"] },
+      { type: "text", q: "26- بۆچی دۆخێ شلی شێوێ ئامانی وەردگریت بەلێ قەبارێ وێ ناهێتە گوهۆرین؟", answerText: "چونکی تەنۆکێن د شلی دا نێزیکی ئێکن و ل سەر ئێک دحلیێن و د لڤن، بەلێ قەبارێ وان دیارکری یە.", keywords: ["تەنۆک", "شێو", "قەبار", "لڤ"] }
+    ];
+
+    let score = 0;
+    const norm = (s) => s.toLowerCase().replace(/[إأآا]/g, "ا").replace(/ى/g, "ی").replace(/ة/g, "ە").replace(/\s+/g, " ").trim();
+
+    function renderQuiz() {
+      const quizEl = document.getElementById("quiz");
+      const scoreText = document.getElementById("scoreText");
+      score = 0;
+      scoreText.textContent = "بەرسڤێن راست: 0 ژ " + questions.length;
+      quizEl.innerHTML = "";
+
+      questions.forEach((item) => {
+        if (item.section) {
+          const h = document.createElement("h2");
+          h.className = "section-heading";
+          h.textContent = item.section;
+          quizEl.appendChild(h);
+        }
+        const card = document.createElement("div");
+        card.className = "question-card";
+        const title = document.createElement("div");
+        title.className = "question-title";
+        title.textContent = item.q;
+        card.appendChild(title);
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+
+        if (item.type === "text") {
+          const inp = document.createElement("textarea");
+          inp.className = "text-input";
+          inp.placeholder = "بەرسڤا خۆ ل ڤێرێ بنڤێسە...";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "check-btn";
+          btn.textContent = "پشکنین";
+          const model = document.createElement("div");
+          model.className = "model-answer";
+          model.textContent = "بەرسڤا نموونەیی: " + item.answerText;
+
+          btn.onclick = () => {
+            const val = norm(inp.value);
+            if (!val) {
+              fb.className = "feedback bad";
+              fb.textContent = "هیڤیدارم بەرسڤەکێ بنڤێسە پاشی پشکنینێ بکە.";
+              return;
+            }
+            const hits = item.keywords.filter((k) => val.includes(norm(k))).length;
+            inp.disabled = true;
+            btn.disabled = true;
+            model.classList.add("show");
+            if (hits >= Math.ceil(item.keywords.length * 0.5)) {
+              fb.className = "feedback ok";
+              fb.textContent = "دەستخۆش! بەرسڤا تە راستە.";
+              score++;
+              scoreText.textContent = "بەرسڤێن راست: " + score + " ژ " + questions.length;
+            } else {
+              fb.className = "feedback bad";
+              fb.textContent = "خەلەتە یان کێماسیا تێدا هەیە؛ بەرسڤا نموونەیی ل خوارێ ببینە.";
+            }
+          };
+          card.append(inp, btn, fb, model);
+        } else {
+          const wrap = document.createElement("div");
+          wrap.className = "options";
+          item.options.forEach((opt, i) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "option-btn";
+            b.textContent = opt;
+            b.onclick = () => {
+              wrap.querySelectorAll("button").forEach((x) => (x.disabled = true));
+              if (i === item.answer) {
+                b.classList.add("correct");
+                fb.className = "feedback ok";
+                fb.textContent = "دەستخۆش! بەرسڤا تە راستە.";
+                score++;
+                scoreText.textContent = "بەرسڤێن راست: " + score + " ژ " + questions.length;
+              } else {
+                b.classList.add("wrong");
+                wrap.querySelectorAll("button")[item.answer].classList.add("correct");
+                fb.className = "feedback bad";
+                fb.textContent = "خەلەتە! بەرسڤا راست: " + item.options[item.answer];
+              }
+            };
+            wrap.appendChild(b);
+          });
+          card.append(wrap, fb);
+        }
+        quizEl.appendChild(card);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("resetBtn").onclick = renderQuiz;
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
